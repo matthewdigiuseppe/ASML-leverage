@@ -164,7 +164,7 @@ def main():
     print("(C) existence of gains:", tally)
 
     # ---- worked examples reported in the note ----
-    def example(label, nu, a, k, Q0, xbar=3.0, bbar=1.0):
+    def example(label, nu, a, k, Q0, xbar=3.0, bbar=1.0, stakes=()):
         h, hp, s, tau = make(nu, a, 2.0, 0.0, k, 0.0)
         xs = np.linspace(0.0, xbar, 30001)
         bs = np.linspace(0.0, bbar, 10001)
@@ -194,8 +194,29 @@ def main():
                     best = (float(vals[jj]), (float(bb), float(xs[jj]), float(ymax[jj])))
         print(f"   Europe-optimal exchange (Washington held to Pi*): u_E={best[0]:.4f} "
               f"vs threat {y_star:.4f}; (b, x, y)=({best[1][0]:.3f}, {best[1][1]:.3f}, {best[1][2]:.3f})")
+        # Europe's best agreement under a snap-back when Washington's stake is m: Washington must
+        # be left at least max(Pi*, Psi(b) - m), the condition of the enforcement proposition (b).
+        if stakes:
+            psi_at = dict(zip(bs.tolist(), Psi.tolist()))
+            for m_U in stakes:
+                top = (-np.inf, None)
+                for bb in bs[::25]:
+                    floor = max(Pi_star, psi_at[float(bb)] - m_U)
+                    room = -floor - h(xs)
+                    ymax = np.where(room >= 0, room, room / nu)
+                    ok = ymax >= Q0 - xs - bb - 1e-12
+                    if ok.any():
+                        vals = np.where(ok, ymax - s(bb), -np.inf)
+                        jj = int(np.argmax(vals))
+                        if vals[jj] > top[0]:
+                            top = (float(vals[jj]), float(bb))
+                gain_E = top[0] - y_star
+                assert gain_E >= -1e-3 and (m_U > 0 or gain_E <= 2e-3), (m_U, gain_E)
+                print(f"   snap-back with US stake {m_U:.4f}: Europe's best gain over the threat "
+                      f"payoff = {gain_E:.4f} (at b={top[1]:.3f})")
 
-    example("slack regime  (nu=0.5, h=x^2/2, s=0.5b, Q0=-1)", 0.5, 1.0, 0.5, -1.0)
+    example("slack regime  (nu=0.5, h=x^2/2, s=0.5b, Q0=-1)", 0.5, 1.0, 0.5, -1.0,
+            stakes=(0.0, 0.005, 1.0 / 24.0))
     example("slack regime, costly binding (s=10b)", 0.5, 1.0, 10.0, -1.0)
     example("zero-premium regime (Q0=0.8)", 0.5, 1.0, 0.5, 0.8)
     example("rent regime (Q0=1.6)", 0.5, 1.0, 0.5, 1.6)
