@@ -5,6 +5,21 @@ Brute-force checks of the results in the paper. Run any script with `python3 -I 
 and test the published statements, including tie cases. No solver uses the formula it checks.
 Appendix C of the paper (`paper/sections/B_numerics.tex`) describes each check.
 
+## Extension note (v3): coordination, compensation and exchange
+
+These scripts check the results of the extension note (`paper/extension/exchange_note.tex`). Labels are
+the note's. Each finishes in under 30 seconds. Unlike the v2 scripts, they were written by the same
+author as the proofs.
+
+| Script | Result(s) in the note | Label(s) |
+|:--|:--|:--|
+| `v3_three_prices.py` | Three prices for a European decision (no coordination, coordination, compensation) on six decision rules, and the Council rows of the note's first table | `prop:prices`, `tab:xprices` |
+| `v3_pooled_slack.py` | Pooling the exit option: bites and reversible concessions in the national and compensation regimes, the sign of the gain from pooling, and the effective premium under a transfer capacity | `prop:pooling`, `rem:capacity` |
+| `v3_exchange.py` | Threat-system benchmark, no exchange without binding, no unilateral binding, the form of an exchange, existence of gains, and deviations with and without a snap-back; reproduces the note's example table | `lem:threat`, `prop:exchange`, `prop:enforce`, `tab:xexample` |
+
+In `v3_exchange.py`, `k` and `m` are the linear and quadratic coefficients of the binding cost `s(b)`,
+and `c`, `a`, `p` those of the assurance cost `h(x)`.
+
 ## Current draft (v2)
 
 Labels as in `notes/v2/resolutions.md` and the current paper. Results are named rather than numbered,

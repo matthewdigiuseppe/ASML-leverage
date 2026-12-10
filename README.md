@@ -34,13 +34,25 @@ The work took place on 28 and 29 October 2026.
 
 Empirically, the record is consistent with US legal reach over ASML's inputs and staff doing most of the work. How closely Washington's security commitments are tied to Europe's export controls remains untested.
 
+## Extension, December 2026: coordination, compensation and exchange
+
+**Read the note:** [`paper/extension/exchange_note.pdf`](paper/extension/exchange_note.pdf) (working note, 10 December 2026)
+
+A coauthor who joined the project proposed to organize Europe's options around one institutional framework (coordination) and two solutions: compensation among Europeans, in the spirit of Coase, and reciprocal commitments with Washington, in the sense of Boulding's exchange system. The note works the three through the paper's model. It is a separate document and has not been merged into the paper. Its status is the same as the paper's: written by Claude, checked by machine, not yet verified by a person.
+
+1. **Coordination only selects among equilibria.** It forces Washington to buy a blocking minority in the Council (an uncoordinated Council can be turned for nothing) and does nothing for the Dutch licence, which one government decides.
+2. **Compensation makes Europe the single actor the paper assumes.** It pools the exit option, so that every member's concessions draw on one budget. Without it the chokepoint shields only the Netherlands, and Washington's threats bite the other members in full. Compensation raises Europe's price only if the partners' stakes add to the gatekeeper's.
+3. **Exchange needs a European commitment.** No agreement improves on the threat system unless Europe can bind itself against exit, and Europe never binds unilaterally. With binding, gains exist whenever Washington has made its guarantee more conditional than its unstaked baseline, and the agreement cuts that conditionality by more than Europe binds.
+4. **Enforcement ties the three together.** Washington honours an exchange only if its stake covers the slack that Europe's binding creates, or if Europe holds a snap-back that Washington cannot buy off. A collective snap-back is unbuyable only under compensation. With a snap-back alone Europe ends with its threat payoff, and the gain goes to Washington and its other allies.
+
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `paper/` | LaTeX source (`main.tex`, `sections/`, `preamble.tex`, `refs.bib`), figures, and the compiled PDF |
 | `paper/sections/` | One file per section; `A0_supplementary`, `A_proofs`, `B_numerics` and `C_scenario` are the appendices |
-| `code/checks/` | Python scripts that check each result by brute force; `README.md` there maps scripts to results (the `v2_*` scripts check the current results) |
+| `paper/extension/` | The extension note on coordination, compensation and exchange: LaTeX source, figure script and compiled PDF |
+| `code/checks/` | Python scripts that check each result by brute force; `README.md` there maps scripts to results (the `v2_*` scripts check the paper's current results, the `v3_*` scripts the extension note) |
 | `notes/review/` | The initial literature and fact review, written and fact-checked by subagents |
 | `notes/model_design_v2.md`, `notes/v2/` | The design memo for the current model, the verification reports for each result, verified literature and facts, the binding drafting decisions, and the simulated review and final-check reports |
 | `notes/v1_sections/` | The first full draft, kept for the record |
@@ -63,7 +75,11 @@ python3 figures/make_figures.py          # figures (numpy, matplotlib)
 pdflatex main && bibtex main && pdflatex main && pdflatex main
 
 cd ..
-python3 -I code/checks/v2_rupture_bite.py   # any v2_* script (numpy; some use scipy)
+python3 -I code/checks/v2_rupture_bite.py   # any v2_* or v3_* script (numpy; some use scipy)
+
+cd paper/extension                       # the extension note
+python3 make_figures.py
+pdflatex exchange_note && bibtex exchange_note && pdflatex exchange_note && pdflatex exchange_note
 ```
 
 The paper builds with a standard TeX Live installation (natbib, cleveref, tikz and lmodern) and the `aer` bibliography style.

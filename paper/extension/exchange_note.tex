@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\onehalfspacing
+\graphicspath{{./}}
+
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cB}{\mathcal B}
+
+\title{Coordination, Compensation and Exchange:\\ An Extension of \emph{Owning the Chokepoint}}
+\author{Matt DiGiuseppe\thanks{Working note, \today, prepared for discussion among the coauthors. Like the paper it extends, this note was written by Claude, an AI system made by Anthropic, working in Claude Code, on Matt DiGiuseppe's instruction. The results have written proofs (\cref{app:xproofs}) and brute-force checks (\cref{app:xnumerics}). No human has yet verified them.} \and Claude (Anthropic)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A coauthor new to the project proposed to organize Europe's options around one institutional framework, coordination, and two solutions: compensation among Europeans, and reciprocal commitments with Washington in the sense of Boulding's (1963) exchange system. We work the three through the model of the paper. Coordination changes what Washington must pay only where European decisions have several equilibria. Against simple offers it forces Washington to buy a blocking minority in the Council, against offers that reward pivotal votes it achieves nothing, and in neither case does it affect the Dutch licence. Compensation makes Europe the single actor that the paper assumes. That pools the exit option, so that every member's concessions draw on one budget, but it raises Europe's price only if the partners' stakes add to the gatekeeper's. Exchange is feasible only if Europe can bind itself against exit. With binding, gains from exchange exist whenever Washington has staked extra conditionality on its guarantee, and the agreement cuts that conditionality by more than Europe binds whenever binding is costly. Enforcement needs a US stake that grows with Europe's binding, or a snap-back that Washington cannot buy off, which compensation supplies. The three proposals are layers, each of which the next one needs.
+\end{abstract}
+
+\section{Purpose}\label{sec:xpurpose}
+
+Before seeing the model, a new coauthor sorted Europe's options into three. Coordination is an institutional framework that ``cannot resolve the collective action problem unless it directly or indirectly alters national incentives''. Compensation, grounded in \citet{coase1960problem}, would internalize cross-country externalities within Europe while leaving Europe's strategy toward Washington non-cooperative. Reciprocal commitments would move the relation with Washington from what \citet{boulding1963threat} calls a threat system to an exchange system, and the memo asks under what conditions both sides would prefer exchange to coercion.
+
+The paper treats Europe as one actor in its Sections 4 to 6 and separates the Dutch licensing authority, the firm and the Council only in Section 7, informally. It has no intra-European transfers and no agreement in which both sides give up threats. This note adds both, using the paper's primitives: the exit premium $Q$, slack $\Lambda=\pos{-Q}$, conditionality chosen at an assurance cost, and stakes capped at $\bar m_U$. References of the form P5.3 are to sections of the paper, and we cite its results by name.
+
+\Cref{prop:prices} gives the price Washington pays to stop a European action under no coordination, coordination and compensation, and shows that coordination matters only as equilibrium selection. \Cref{prop:pooling} shows that the paper's one-budget result is a property of the compensation regime: when the gatekeeper decides alone, its partners have no exit option and Washington's threats bite them in full. \Cref{prop:exchange} shows that no exchange improves on the threat system unless Europe can bind itself, that Europe never binds unilaterally, and that with binding the gains exist whenever Washington has made its guarantee more conditional than its unstaked baseline. \Cref{prop:enforce} gives the enforcement conditions. \Cref{sec:xlayers} draws out what the results change in the paper and what the coauthor's scheme gains and loses when read through the model.
+
+\section{Three Prices for a European Decision}\label{sec:xprices}
+
+\subsection{Setup}
+
+Europe has a set $N$ of $n\ge2$ members. A European action $\alpha$ is taken if and only if the set of members that support it is winning. The family $\cW$ of winning sets is monotone, with $N\in\cW$ and $\emptyset\notin\cW$. A set $J$ is blocking if $N\setminus J\notin\cW$, and $\cB$ is the family of blocking sets. Member $i$ gains $q_i$ if $\alpha$ is taken, measured against the status quo, and $q_\Sigma=\sum_{i\in N}q_i$ is Europe's joint stake. Washington loses $v_U>0$ if $\alpha$ is taken.
+
+Three decisions from P7 fit this description. Licensing ASML's exit toward China needs only the gatekeeper $g$, the Netherlands, so $\cW$ is every set that contains $g$, $q_i=Q_i$ is member $i$'s own exit premium and $v_U=V$. A Council determination under the Anti-Coercion Instrument needs a qualified majority. An interruption of servicing needs both the Netherlands and Germany (P7.4), so $\cW$ is every set that contains both.
+
+Washington moves first. It promises each member a payment $b_i\ge0$, staked as in P4.2 and paid if and only if $\alpha$ is not taken and member $i$ opposed it. We assume its cap covers the promises. Members then support or oppose simultaneously. We consider Nash equilibria in weakly undominated strategies and three regimes for the voting stage.
+
+\begin{description}[leftmargin=1.5em,itemsep=2pt]
+\item[No coordination ($\mathrm N$).] Members cannot agree on how to vote, and the equilibrium Washington prefers is played.
+\item[Coordination ($\mathrm C$).] Members can settle beforehand on any equilibrium of the voting stage. We take the case most favourable to the action: $\alpha$ is taken whenever some equilibrium takes it. No payoff changes.
+\item[Compensation ($\mathrm K$).] After Washington's offers, members can write binding agreements on votes and side payments. They choose the votes that maximize the sum of their payoffs, and a tie goes to the status quo.
+\end{description}
+
+Regime $\mathrm K$ is Coasean bargaining among the members with the right to decide assigned by $\cW$. In each regime let $\Phi$ be the infimum of Washington's outlay over offers that stop $\alpha$.
+
+\subsection{Result}
+
+\begin{proposition}[Three prices]\label{prop:prices}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Without coordination, $\Phi_{\mathrm N}=\sum_{i:\{i\}\in\cW}\pos{q_i}$. Washington pays only the members that can take the action alone.
+\item With coordination, $\Phi_{\mathrm C}=\min_{J\in\cB}\sum_{i\in J}\pos{q_i}$, the cheapest blocking coalition.
+\item With compensation, $\Phi_{\mathrm K}=\pos{q_\Sigma}$, whatever the decision rule.
+\item $\Phi_{\mathrm N}\le\Phi_{\mathrm C}$. If no member can take the action alone, $\Phi_{\mathrm N}=0$. If one member $g$ decides ($\cW$ is every set that contains $g$), $\Phi_{\mathrm N}=\Phi_{\mathrm C}=\pos{q_g}$.
+\item If $q_i\ge0$ for every $i$, then $\Phi_{\mathrm C}\le\Phi_{\mathrm K}$. In general either can be larger: if one member decides, $\Phi_{\mathrm K}<\Phi_{\mathrm C}$ if and only if $\pos{q_\Sigma}<\pos{q_g}$.
+\item \emph{Richer offers.} If Washington's promise to each member may depend on the whole profile of votes, $\Phi_{\mathrm N}$ and $\Phi_{\mathrm K}$ are unchanged and $\Phi_{\mathrm C}$ falls to $\Phi_{\mathrm N}$.
+\end{enumerate}
+In each regime Washington stops $\alpha$ if and only if $v_U>\Phi$. Europe's joint payoff is $\pos{q_\Sigma}$ under compensation. Under coordination and the offers of (b) it is $\Phi_{\mathrm C}$ if Washington stops $\alpha$ and $q_\Sigma$ otherwise.
+\end{proposition}
+
+The proof is in \cref{app:xproofs}. Part (a) is the observation of \citet{dalbo2007bribing}: a voter who does not expect to be pivotal sells its vote for almost nothing, so a body in which no one decides alone can be turned at no cost. Part (b) is the cost function of \citet{groseclose1996buying} that the paper's blocking-minorities remark uses. \Cref{prop:prices} shows what that remark assumes: its $\Phi(0)$ is the price of a Council that can coordinate, bought by a Washington whose offers depend only on a member's own vote and the outcome.
+
+Coordination is equilibrium selection, and its value to Europe is $\Phi_{\mathrm C}-\Phi_{\mathrm N}$. For the Dutch licence that value is zero. The gatekeeper has a best choice whatever the others say, and no common position changes it. This is the coauthor's first claim, and in the model it holds exactly for decisions that one member takes. For decisions that need several members it fails in a specific way. An interruption needs two keys, so $\Phi_{\mathrm N}=0$: neither The Hague nor Berlin interrupts because each expects the other not to. Coordination removes that equilibrium and raises Washington's price to $\min\{\pos{q_{NL}},\pos{q_{DE}}\}$, the price of the cheaper key. It can do no more. Where the members that lose from the action already form a blocking coalition, $\Phi_{\mathrm C}=0$ and coordination is worth nothing.
+
+Part (f) narrows this further. If Washington can reward a member for having been pivotal, it can promise each member slightly more than its stake when its vote alone stops the action and a token otherwise. Opposing is then dominant, no one is pivotal when all oppose, and almost nothing is paid, which is the main result of \citet{dalbo2007bribing}. No agreement on how to vote survives such offers. Council votes are recorded, so we see no technical obstacle to them, though we know of no case in which a patron has made one. The coordination column of \cref{tab:xprices} is therefore an upper bound on what coordination is worth, and the coauthor's claim holds in full against a Washington that designs its offers well: only an arrangement that changes payoffs raises its price.
+
+Compensation changes payoffs. Under it the decision rule drops out and Washington must pay Europe's joint stake, which is \citeauthor{coase1960problem}'s invariance result applied to the right to decide. \Cref{tab:xprices} sets out the three decisions.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Washington's price for stopping a European decision}\label{tab:xprices}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccc@{}}
+\toprule
+Decision & No coordination & Coordination & Compensation\\
+\midrule
+Exit licence (the gatekeeper decides) & $\pos{Q_g}$ & $\pos{Q_g}$ & $\pos{Q}$\\
+Interruption of servicing (two keys) & $0$ & $\min\{\pos{q_{NL}},\pos{q_{DE}}\}$ & $\pos{q_\Sigma}$\\
+Council determination (qualified majority) & $0$ & $\min_{J\in\cB}\sum_{J}\pos{q_i}$ & $\pos{q_\Sigma}$\\
+\quad equal stakes, $q_\Sigma=1$ & $0$ & $0.148$ & $1$\\
+\quad stakes in proportion to population & $0$ & $0.096$ & $1$\\
+\quad the same, six frontline members at zero & $0$ & $0.050$ & $1$\\
+\quad the same, thirteen eastern and Nordic at zero & $0$ & $0$ & $1$\\
+\bottomrule
+\end{tabularx}
+\begin{minipage}{\textwidth}\footnotesize\vspace{4pt}
+\emph{Note:} Prices from \cref{prop:prices}(a) to (c), for offers that depend on a member's own vote and the outcome; with offers that depend on the whole vote profile the coordination column equals the no-coordination column (part (f)). The Council rows use the blocking rule of the paper's Council table (at least 13 members, or at least four members with more than 35 percent of the population) and the 2026 population shares of Council Decision 2025/2427 \citep{council2025population}. With equal stakes the cheapest blocking coalition is four members that include Germany, France and Italy. With stakes in proportion to population it is the thirteen smallest members, which hold 9.57 percent. The frontline six and the thirteen eastern and Nordic members are those of the paper's Council table. The stake distributions are illustrative. We have no estimates of them.
+\end{minipage}
+\end{table}
+
+The Council rows put a number on the coauthor's point. A Council that coordinates but cannot compensate sells a determination for at most a tenth to a seventh of Europe's joint stake under these illustrative distributions, and for nothing if thirteen members stand to lose. Only compensation makes Washington pay the whole stake.
+
+Part (e) is the qualification. Efficient bargaining makes Europe act on its joint interest, and that interest can be smaller than the pivotal member's. If the Netherlands would gain $Q_g$ from exit and its partners would lose more than that, Coasean partners pay The Hague to stay aligned and Washington pays nothing. Europe's leverage is then larger when its members cannot bargain with each other, the logic by which a narrow domestic win-set strengthens a negotiator in \citet{putnam1988diplomacy} and weakness becomes strength in \citet{schelling1960strategy}. Compensation raises Europe's price if and only if $\pos{q_\Sigma}>\Phi_{\mathrm C}$. The frictionless benchmark is also generous to compensation. When members choose side contracts non-cooperatively, efficiency can fail under complete information \citep{jackson2005endogenous}, and a principal that contracts with many agents can exploit the externalities among them \citep{segal1999contracting}.
+
+\section{Pooling the Exit Option}\label{sec:xpooling}
+
+The price of alignment is one of two things the exit option buys. The other is protection against Washington's demands: by the slack principle, conditional threats and reversible concessions cost Europe at most its slack. That protection belongs to whoever decides exit.
+
+\subsection{Setup}
+
+Take the exit decision, with gatekeeper $g$ and members' premia $Q_i$, $Q=\sum_iQ_i$ and $Q_{-g}=Q-Q_g$. Washington's instruments bear on members one at a time, as posture does (P4.3). Withdrawing a set $J$ from member $i$ lowers its aligned payoff by $u_i(J)+d_i(J)$, where the unconditional part $u_i$ is what it would also lose after exit and the conditional part $d_i$ is what it would lose by exit anyway. Europe's totals are sums over members: $u$, $d$, $d_{-g}=d-d_g$ and $\Delta^A=u+d$, all evaluated at Washington's credible set $J^c$ unless a set is named. The assumptions of the slack principle hold for each member's instruments, and Washington retains the decider after every history. A partner is a member other than $g$.
+
+In the national regime (regimes $\mathrm N$ and $\mathrm C$ of \cref{sec:xprices}, which coincide for this decision) the gatekeeper decides on its own premium. In the compensation regime Europe decides on $Q$.
+
+\begin{proposition}[Pooling the exit option]\label{prop:pooling}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{National regime.} Refusing an ultimatum backed by $J$ costs a partner $u_i(J)+d_i(J)$, the whole of what is withdrawn, and costs the gatekeeper $u_g(J)+\min\{d_g(J),\Lambda_g\}$ with $\Lambda_g=\pos{-Q_g}$. Reversible concessions of $T_i$ cost a partner $T_i$ and the gatekeeper $\min\{T_g,\Lambda_g\}$. Europe's total loss from Washington's threats is at most
+\[ B^{\mathrm N}=u+d_{-g}+\min\{d_g,\Lambda_g\}. \]
+\item \emph{Compensation regime.} The slack principle holds for Europe as a whole. Europe's total loss is at most $B^{\mathrm K}=u+\min\{d,\Lambda\}$ with $\Lambda=\pos{-Q}$, and reversible concessions totalling $T$ cost Europe $\min\{T,\Lambda\}$, whichever members make them.
+\item \emph{Full extraction.} Suppose Washington has, against each member, a divisible sunk demand of positive value large enough to exhaust the bite. Let $Q^w_g=Q_g+d_g$, $Q^w=Q+d$ and $Q^w_{-g}=Q_{-g}+d_{-g}$ be the \emph{stripped premia}, the premia once Washington has withdrawn everything in its credible set. Europe's joint payoff, rent less losses, is $\pos{Q^w_g}-\Delta^A$ in the national regime and $\pos{Q^w}-\Delta^A$ in the compensation regime. The gain from pooling,
+\[ G=\pos{Q^w}-\pos{Q^w_g}, \]
+is positive if and only if $Q^w>0$ and $Q^w_{-g}>0$, negative if and only if $Q^w_g>0$ and $Q^w_{-g}<0$, and $|G|\le|Q^w_{-g}|$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Reading}
+
+In the national regime the chokepoint shields only the member that holds it. A partner cannot exit, so withdrawing a conditional instrument from it raises no one's price and the threat bites in full. The paper's second finding, that demands on export controls, servicing, trade terms and defence spending all compete for one gap, is therefore a property of the compensation regime. In the national regime there are two ledgers. Demands on the Netherlands compete for the gatekeeper's slack $\Lambda_g$. Demands on partners are capped only by what Washington can credibly withdraw from each of them.
+
+The record the paper reports fits the national regime at least as well as the unitary one. The Netherlands resists limits on servicing while its partners accepted the trade terms of August 2025 and the 2035 spending target (P5.1). On the unitary reading these are one budget rationed across demands. On the national reading the gatekeeper's slack is small and its partners have no cap. The two readings part on substitution. With one budget, a concession extracted from Germany on tariffs leaves less to extract from The Hague on servicing. With two ledgers it leaves the same.
+
+Part (c) says when pooling pays under the paper's full-extraction benchmark. The stripped premium is what exit would be worth to a member once Washington has already withdrawn everything it credibly can: the value of China's offer to that member, less its intrinsic cost of exit, less the conditional parts that Washington cannot credibly withdraw from a loyal ally. The core guarantee is the main such part (P6.1), and its conditional part $\kappa S_k$ falls on the members with the largest stake in core defence. We therefore expect frontline members to have negative stripped premia and members with large Chinese markets and small $S_k$ to have positive ones, though we have no estimates. Pooling with the first group lowers Europe's joint payoff whenever the gatekeeper's own stripped premium is positive. Under Coasean bargaining those members would pay The Hague to stay aligned, and Washington, which can make posture conditional member by member, has a reason to enlarge their stake in Dutch alignment.
+
+\begin{remark}[Transfer capacity]\label{rem:capacity}
+Suppose partners can stake side payments to the gatekeeper of at most $\bar m_E$, conditional on its exit or on its alignment, and choose them after Washington's offer. The price of alignment is $\pos{\tilde Q}$ with effective premium
+\[ \tilde Q=Q_g+\max\{-\bar m_E,\min\{Q_{-g},\bar m_E\}\}, \]
+which runs from $Q_g$ at $\bar m_E=0$ to $Q$ at $\bar m_E\ge|Q_{-g}|$. The loss from a withdrawal of $J$ is $\Delta^A(J)$ less the rise in $\pos{\tilde Q}$ when $Q_g$ and $Q_{-g}$ rise by $d_g(J)$ and $d_{-g}(J)$.
+\end{remark}
+
+The capacity $\bar m_E$ is one place where an institutional framework enters the model. A Union that can commit its members to pay has a larger $\bar m_E$ than governments promising each other cover case by case. The remark takes side payments chosen after Washington's offer. Partners that staked an exit subsidy beforehand and could not renegotiate it would raise the gatekeeper's premium above $Q$, a penalty clause aimed at a third party. We do not pursue this, because the same partners would want to renegotiate the subsidy the moment exit became likely.
+
+\section{Exchange in the Shadow of Threat}\label{sec:xexchange}
+
+\citet{boulding1963threat} separates a threat system, in which one party obtains what it wants by promising harm if refused, from an exchange system, in which each gives the other something it values. In the paper both sides hold threats. Europe's is exit. Washington's is the conditional part of its instruments, and in P5.3 it chooses how conditional to make its guarantee at an assurance cost borne by its other allies. An exchange would have each side give up part of its threat: Europe would bind itself against exit, as in the paper's self-binding remark, and Washington would make its guarantee less conditional.
+
+\subsection{Setup}
+
+We work in the one-period setting of P5.3 and measure conditionality in units of European payoff. Let $x=(\kappa-\kappa_0)S_k\in[0,\bar x]$ be the conditionality Washington stakes beyond its unstaked baseline, at assurance cost $h(x)=H(\kappa_0+x/S_k)$, with $h$ strictly convex, continuously differentiable, $h(0)=0$ and $h'\ge0$. Europe can adopt a binding rule that lowers its exit premium by $b\in[0,\bar b]$ at cost $s(b)$, which includes China's punishment of binding. $s$ is convex and continuously differentiable with $s(0)=0$ and $s'\ge0$. The paper's rule $(\Delta_b,\sigma^b+r^b)$ is one point of such a schedule. $Q_0$ is the premium of whoever decides exit at $x=b=0$: the gatekeeper's in the national regime, Europe's under compensation.
+
+An outcome is a triple $(b,x,y)$, where $y$ is the net flow to Europe. If $y>0$ Washington pays a rent at par. If $y<0$ Europe makes concessions that cost it $|y|$ and are worth $\nu|y|$ to Washington, with $\nu\in[0,1]$ as in P5.3. Payoffs are
+\[ u_E=y-s(b),\qquad u_U=-\tau(y)-h(x),\qquad \tau(y)=\max\{y,\nu y\}, \]
+and Europe stays aligned if and only if the \emph{no-exit constraint} $y\ge Q_0-b-x$ holds. As in P5.3 we assume that Washington's bite covers the slack and set unconditional parts aside.
+
+In the \emph{threat system} Europe first chooses $b$, Washington then chooses $x$, and Washington extracts all the slack or pays the least rent that keeps Europe aligned, so $y=Q_0-b-x$. Let $x_\nu$ and $x_1$ be the points of $[0,\bar x]$ at which $h'$ equals $\nu$ and $1$ (with $x_t=0$ if $h'(0)\ge t$ and $x_t=\bar x$ if $h'(\bar x)\le t$), so that $x_\nu\le x_1$.
+
+\begin{lemma}[Threat system]\label{lem:threat}
+At baseline premium $q$ Washington stakes $x^*(q)=\max\{x_\nu,\min\{q,x_1\}\}$. Europe obtains $Q^*(q)=q-x^*(q)$ and Washington $\Pi^*(q)=-\tau(Q^*(q))-h(x^*(q))$, and their joint loss is $D(q)=-Q^*(q)-\Pi^*(q)$:
+\begin{center}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Regime & Condition & $Q^*(q)$ & $\Pi^*(q)$ & $D(q)$\\
+\midrule
+Slack & $q<x_\nu$ & $q-x_\nu$ & $\nu(x_\nu-q)-h(x_\nu)$ & $(1-\nu)(x_\nu-q)+h(x_\nu)$\\
+Zero premium & $x_\nu\le q\le x_1$ & $0$ & $-h(q)$ & $h(q)$\\
+Rent & $q>x_1$ & $q-x_1$ & $-(q-x_1)-h(x_1)$ & $h(x_1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$Q^*$ is nondecreasing, and $\nu b\le\Pi^*(q-b)-\Pi^*(q)\le b$ for every $b\ge0$.
+\end{lemma}
+
+The lemma restates the paper's conditionality proposition in these units and adds the payoffs. Write $x^*=x^*(Q_0)$ and $y^*=Q^*(Q_0)$ for the threat outcome at the baseline premium, and $\Pi^*=\Pi^*(Q_0)$. The joint loss $D$ is the deadweight cost of the threat system. Rents are transfers, so it has two parts: the assurance cost of the conditionality Washington stakes, and the gap $1-\nu$ between what concessions cost Europe and what they are worth to Washington.
+
+The lemma also completes \cref{sec:xpooling}. Compensation that raises the effective premium from $q$ to $q'$ raises Europe's payoff by $Q^*(q')-Q^*(q)$. In the slack and rent regimes that is the whole increase. In the zero-premium regime it is nothing: Washington answers with conditionality, one for one, and the only effect of Europe's pooling is a larger assurance cost. Pursued alone, the non-cooperative solution can end as an arms build-up in Boulding's sense.
+
+\subsection{Result}
+
+An \emph{agreement} is an outcome $(b,x,y)$ that satisfies the no-exit constraint. Let $\tau'_+(y^*)$ be the right derivative of $\tau$ at $y^*$, which is $\nu$ if $y^*<0$ and $1$ if $y^*\ge0$.
+
+\begin{proposition}[Exchange]\label{prop:exchange}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{No exchange without a European commitment.} No agreement with $b=0$ gives Washington more than $\Pi^*$ and Europe at least $y^*$. If $\nu>0$, none gives Europe more than $y^*$ and Washington at least $\Pi^*$.
+\item \emph{No unilateral binding.} In the threat system, binding by $b>0$ gives Europe $Q^*(Q_0-b)-s(b)\le y^*-s(b)$. Europe chooses $b=0$.
+\item \emph{The form of an exchange.} Among agreements with binding $b$ that give Europe at least $y^*$, Washington's best is
+\[ x(b)=\pos{x^*-b-s(b)},\qquad y(b)=y^*+s(b),\qquad\text{worth}\quad \Psi(b)=-\tau\big(y^*+s(b)\big)-h\big(x(b)\big). \]
+Washington compensates Europe for the cost of binding, and its conditionality falls by $b+s(b)$ (or to zero), which is more than Europe binds whenever binding is costly.
+\item \emph{Gains from exchange.} Some agreement gives Washington more than $\Pi^*$ and Europe at least $y^*$ if and only if $\bar b>0$, $x^*>0$ and
+\begin{equation}\label{eq:xgains}
+h'(x^*)\,\big[1+s'(0)\big]>\tau'_+(y^*)\,s'(0).
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+\item If $x^*$ is interior and $y^*\ne0$ (the slack regime with $0<x_\nu<\bar x$, or the rent regime with $0<x_1<\bar x$), then $h'(x^*)=\tau'_+(y^*)>0$ and \cref{eq:xgains} holds for every binding schedule.
+\item In the zero-premium regime with $Q_0>0$, \cref{eq:xgains} is $s'(0)<h'(Q_0)/[1-h'(Q_0)]$, and it holds for every schedule if $h'(Q_0)=1$.
+\item If $x^*=\bar x$ and $h'(\bar x)<\tau'_+(y^*)$, \cref{eq:xgains} is $s'(0)<h'(\bar x)/[\tau'_+(y^*)-h'(\bar x)]$.
+\item If $x^*=0$ there are no gains.
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+Part (a) locates the inefficiency of the threat system. An agreement must leave Europe unwilling to exit, and the threat outcome is already Washington's best point on that constraint. Any agreement that cut conditionality without binding would have to pay Europe its higher premium, which Washington has shown it prefers not to do. The waste persists because Europe cannot promise to stay for less than exit is worth, the commitment problem that drives the paper's preventive demand for control (P6). Part (b) is the other half: binding alone hands Washington either a lower rent or more slack.
+
+With binding the two commitments are traded. Europe's rule lowers its premium by $b$, so Washington needs $b$ less conditionality to hold the no-exit constraint. Washington pays for the rule by forgiving concessions worth $s(b)$ to Europe (or by paying rent), and each unit forgiven relaxes the constraint by another unit. The exchange is two technologies for lowering one premium, and the threat system uses only the patron's, at a marginal cost that Washington has already pushed up to the marginal value of a lower premium. That is why, by (d)(i), gains exist for any binding schedule when Washington's conditionality is interior: the first unit of binding replaces conditionality whose marginal cost equals the value of the concessions forgiven. Where Washington holds the premium exactly at zero, or is at the limit of the conditionality it can stake, the comparison is between marginal costs and binding must be cheap enough.
+
+Part (d)(iv) bounds the scope. A patron that has staked nothing beyond its unstaked baseline has nothing to trade. By the paper's conditionality proposition that is a patron with no demands ($\nu=0$) facing an ally whose premium is negative, or one for whom assurance is too costly at the margin. Exchange is an offer to disarm, and it has value only where the threat system is armed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_exchange.pdf}
+\caption{Threat and exchange as the baseline exit premium varies, with $h(x)=x^2/2$, $s(b)=b/2$ and $\nu=1/2$, so that $x_\nu=0.5$ and $x_1=1$ (vertical lines). Panel (a): Washington's conditionality in the threat system (\cref{lem:threat}), and its conditionality and Europe's binding in Washington's best exchange, the maximizer of $\Psi$ in \cref{prop:exchange}(c). Panel (b): Washington's gain $\max_b\Psi(b)-\Pi^*$, with Europe held to its threat payoff. The regime labels are those of \cref{lem:threat}, with ``zero'' for the zero-premium regime.}
+\label{fig:xexchange}
+\end{figure}
+
+\Cref{fig:xexchange} and \cref{tab:xexample} work one example through the three regimes. In the slack regime Washington's best exchange cuts its conditionality from $0.5$ to $0.167$ while Europe binds by $0.222$, and the gain does not depend on the premium until the premium comes close to $x_\nu$. There the gain dips, because Europe has few concessions left to forgive and binding must be paid for at par. It then rises through the zero-premium regime, where the threat system answers every increase in Europe's premium with more conditionality, and it is flat again in the rent regime. The gain grows with Europe's premium only in the middle regime. The parties can also divide the gain differently. In the first row of the table an agreement that holds Washington to $\Pi^*$ gives Europe $-1.333$ where the threat system gives $-1.5$.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Threat and exchange in the example of \cref{fig:xexchange}}\label{tab:xexample}
+\begin{tabular}{@{}rlrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Threat system} & \multicolumn{3}{c}{Washington's best exchange} & & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$Q_0$ & Regime & $x^*$ & $y^*$ & $\Pi^*$ & $b$ & $x$ & $y$ & Gain & Temptation\\
+\midrule
+$-1.0$ & slack & $0.500$ & $-1.500$ & $0.625$ & $0.222$ & $0.167$ & $-1.389$ & $0.056$ & $0.056$\\
+$0.8$ & zero premium & $0.800$ & $0.000$ & $-0.320$ & $0.311$ & $0.333$ & $0.156$ & $0.109$ & $0.092$\\
+$1.6$ & rent & $1.000$ & $0.600$ & $-1.100$ & $0.444$ & $0.333$ & $0.822$ & $0.222$ & $0.222$\\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.92\textwidth}\footnotesize\vspace{4pt}
+\emph{Note:} $h(x)=x^2/2$, $s(b)=b/2$, $\nu=1/2$. Gain is $\Psi(b)-\Pi^*$ at the maximizer of $\Psi$. Temptation is $\Pi^*(Q_0-b)-\Psi(b)$, what Washington would gain by reneging once Europe is bound and has no snap-back (\cref{prop:enforce}(a)).
+\end{minipage}
+\end{table}
+
+\subsection{Enforcement}\label{sec:xenforce}
+
+Europe's rule takes legislation and Washington's stake does not, so Europe binds first. We assume that the cost $s(b)$ is borne while the rule is in force, so that a release restores the threat system at the baseline premium. A \emph{snap-back} is a clause that lets Europe release itself if Washington departs from the agreement.
+
+\begin{proposition}[Enforcement]\label{prop:enforce}
+Let $(b,x^e,y^e)$ be an agreement with payoffs $u_E^e\ge y^*$ and $u_U^e\ge\Pi^*$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Stake alone.} Without a snap-back, Washington's best departure is worth $\Pi^*(Q_0-b)$, and it honours the agreement if and only if
+\[ \Pi^*(Q_0-b)-u_U^e\le\bar m_U . \]
+The left side lies between $\nu b-(u_U^e-\Pi^*)$ and $b-(u_U^e-\Pi^*)$.
+\item \emph{Snap-back.} If Europe releases itself whenever a departure leaves it less than $y^*$, Washington's best departure is worth $\max\{\Pi^*,\Psi(b)\}$. It honours the agreement if and only if $\Psi(b)-u_U^e\le\bar m_U$. Washington's best exchange at each $b$ needs no stake, and Europe obtains more than $y^*$ only to the extent that Washington's stake covers $\Psi(b)-u_U^e$.
+\item \emph{Who can release.} Suppose release is a European action in the sense of \cref{sec:xprices} that Washington may pay to stop. Under compensation, part (b) holds unchanged: stopping the release costs Washington at least what honouring the agreement would. Without coordination, if no member can release alone, Washington stops the release at no cost and part (a) applies.
+\end{enumerate}
+\end{proposition}
+
+Part (a) is the hold-up problem of exchange. Europe's rule creates slack, and a Washington that reneges collects it. The temptation is roughly $\nu b$ less Washington's share of the gain, so the more Europe binds, the larger the stake Washington needs, and a patron with a small $\bar m_U$ can sustain only small exchanges. \citet{clayton2026theory} find that a hegemon gains by committing to limit its own coercion. Here the limit on that commitment sets the limit on what the holder will give up.
+
+A snap-back replaces Washington's stake with Europe's own release. It protects Europe's threat payoff and no more. Washington can always walk the terms back to the point at which Europe is indifferent between the agreement and release, so anything Europe is promised above $y^*$ rests on Washington's stake. In the example of \cref{tab:xexample}, the agreement that gives Europe $-1.333$ needs a stake that covers Washington's best exchange at that binding less $\Pi^*$, while Washington's best exchange needs none.
+
+Part (c) ties enforcement to \cref{sec:xprices}. A rule entrenched at Union level, which the paper reads Delegated Regulation 2025/2003 as approaching (P6.4), cannot be lifted by The Hague alone. That is what makes it a commitment, and it also makes release a collective decision. If release ran through a Council determination, as coercion does under the Anti-Coercion Instrument, a Council that cannot coordinate could be stopped for nothing and the snap-back would be empty. Under compensation Washington must pay Europe's whole loss from the departure, which is never less than it would gain. With coordination alone the price is at most $\Phi_{\mathrm C}$ of \cref{prop:prices}(b), and it is zero whenever the members that a departure spares form a blocking coalition. A Washington that reneged would then choose a departure that spares thirteen members.
+
+\section{The Three Proposals as Layers}\label{sec:xlayers}
+
+Read through the model, the coauthor's framework and two solutions are a sequence. Exchange needs a European commitment (\cref{prop:exchange}(a)), and a commitment the gatekeeper can undo is none. The rule has to be collective, which is the first thing coordination supplies. A collective rule needs a collective release, and a release that Washington can buy is worthless (\cref{prop:enforce}(c)), so compensation is what makes the snap-back hold. Compensation also decides whose premium the exchange is priced at, the gatekeeper's or Europe's (\cref{prop:pooling}). The cooperative solution with Washington is built on the non-cooperative one.
+
+The conditions under which both sides prefer exchange to coercion follow from \cref{prop:exchange,prop:enforce}. Washington must have armed: it has staked conditionality beyond its unstaked baseline, which requires that it have demands to make or a positive premium to hold down. Europe must be able to bind, collectively. Binding must be cheap enough at the margin, a condition that holds automatically when Washington's conditionality is interior. And the agreement must be enforceable, by a US stake that grows with Europe's binding or by a snap-back that Washington cannot buy off.
+
+The model also limits what exchange delivers. The agreement is priced by the threat system it replaces. With a snap-back and a patron of low commitment capacity, Europe ends with its threat payoff, and the gain from disarmament goes to Washington and, through lower conditionality, to Washington's other allies, who bear the assurance cost in P5.3. Europe's own share is bounded by $\bar m_U$. On our reading this is the main point on which the model qualifies the coauthor's scheme: exchange converts Europe's bargaining position into a less wasteful arrangement and leaves the distribution where the threats put it.
+
+\paragraph{What changes in the paper.} The unitary Europe of P4 to P6 is the compensation regime, and the paper should say so; under the national regime its one-budget result applies to the Netherlands alone (\cref{prop:pooling}). The blocking-minorities remark prices a Council that coordinates and a Washington limited to simple offers, and otherwise the Council is cheaper (\cref{prop:prices}). The self-binding remark finds that binding pays Europe only when it pre-empts a demand for control; reciprocal commitments give binding a second use (\cref{prop:exchange}). The paper reads the European steps of 2024 and 2025 as partial binding and the Netherlands' Supplement No.~4 status as revocable. In the terms of \cref{prop:enforce} that is a rule without a snap-back, met by a concession without a stake.
+
+\paragraph{What the record could show.} The extension adds implications that could be taken to the record. Under the national regime, concessions by partners do not crowd out Dutch concessions, and under compensation they do (\cref{sec:xpooling}). In an exchange, European binding and a less conditional US guarantee move together, and the fall in conditionality is the larger of the two when binding is costly (\cref{prop:exchange}(c)). Where Washington reneges on an arrangement of this kind, the departure should spare a blocking minority of the Council (\cref{prop:enforce}(c)). We have not tested any of them.
+
+\paragraph{Limits.} The exchange result is static and holds under complete information. The paper's dynamic results suggest two further sources of gain that we have not modelled: an exchange could spare Europe an autonomy investment made only to secure rents and spare both sides the deadweight cost of a coerced transfer of control (P6.2). Drift in the premium would also change the temptation in \cref{prop:enforce} over time. We take the regime (no coordination, coordination or compensation) as given and do not model how Europe moves from one to another. Compensation is frictionless here; bargaining costs, or side contracts chosen non-cooperatively as in \citet{jackson2005endogenous}, would put Europe between the national and the compensation regimes, as \cref{rem:capacity} does for one friction. We assume that the cost of binding ends on release. If part of it is sunk, a snap-back protects less than Europe's threat payoff and Washington's stake has to cover the difference. Collective action among allies also has the public-good form of \citet{olson1965logic} and \citet{olson1966economic}, in which members under-contribute to a common instrument; we have modelled the veto form, which is the one the Union's decision rules create.
+
+{\raggedright
+\bibliographystyle{aer}
+\bibliography{../refs}
+}
+
+\appendix
+
+\section{Proofs}\label{app:xproofs}
+
+Throughout, $\pos{z}=\max\{z,0\}$.
+
+\subsection{Proof of \texorpdfstring{\cref{prop:prices}}{the three-prices proposition}}
+
+Fix offers $b$. Given the votes of the others, member $i$ is in one of three situations. It is \emph{pivotal} if $\alpha$ is taken if and only if it supports: supporting then yields $q_i$ and opposing $b_i$. If $\alpha$ is taken whatever it does, it receives $q_i$ either way. If $\alpha$ is stopped whatever it does, supporting yields $0$ and opposing $b_i$. Call the last situation \emph{stopped}. It arises for some votes of the others if and only if $\{i\}\notin\cW$ (take all others opposing). A member is a dummy if it is never pivotal. A dummy has $\{i\}\notin\cW$, since otherwise $\emptyset\in\cW$, and removing dummies from a blocking set leaves a blocking set.
+
+Supporting is weakly dominated for $i$ if and only if $b_i\ge q_i$ when $i$ can be pivotal and $b_i\ge0$ when it can be stopped, with at least one strict inequality among the situations that arise. Opposing is weakly dominated if and only if the reverse inequalities hold with at least one strict.
+
+\begin{proof}
+(a) Let an equilibrium stop $\alpha$, and let $\{i\}\in\cW$. If $i$ supported, the supporters would include $\{i\}$ and $\alpha$ would be taken. So $i$ opposes and is pivotal, which requires $b_i\ge q_i$, and it is paid $b_i\ge\pos{q_i}$. Washington's outlay is at least $\Phi_{\mathrm N}$. For the converse let $\varepsilon>0$, $b_i=\pos{q_i}+\varepsilon$ if $\{i\}\in\cW$ and $b_i=\varepsilon$ otherwise, and let every member oppose. $\alpha$ is stopped because $\emptyset\notin\cW$. A member with $\{i\}\in\cW$ is pivotal and $b_i>q_i$. Any other member is stopped and $b_i>0$. Opposing is undominated for each, because a strict inequality holds in its favour in a situation that arises. The outlay is $\Phi_{\mathrm N}+n\varepsilon$.
+
+(b) Suppose offers $b$ stop $\alpha$ in every equilibrium, and let $O$ be the set of members for which supporting is weakly dominated. Consider the profile in which $O$ opposes and $N\setminus O$ supports. Opposing is undominated for the members of $O$ and supporting for the others. If $N\setminus O\in\cW$, the profile takes $\alpha$. A pivotal supporter $i$ has $q_i\ge b_i$, since supporting is undominated for it and it can be pivotal, and no other member can change the outcome, so the profile is an equilibrium, a contradiction. Hence $O\in\cB$, and so is $O$ less its dummies. Each of its non-dummy members has $b_i\ge q_i$ and $b_i\ge0$, opposes in every equilibrium and is paid. The outlay is at least $\Phi_{\mathrm C}$. For the converse let $J^*$ attain the minimum, $b_i=\pos{q_i}+\varepsilon$ on $J^*$ and $b_i=0$ elsewhere. Supporting is weakly dominated for every member of $J^*$ (strictly worse when pivotal and when stopped, and one of the two arises), so $J^*$ opposes in every equilibrium and $\alpha$ is stopped. An equilibrium exists: with $J^*$ opposing, every other member is stopped or cannot affect the outcome, receives zero either way, and may play any undominated strategy. The outlay is $\Phi_{\mathrm C}+|J^*|\varepsilon$.
+
+(c) If $\alpha$ is taken no one is paid and the members' joint payoff is $q_\Sigma$. If it is stopped their joint payoff is the sum of $b_i$ over opposers, which is largest, at $b(N)=\sum_ib_i$, when all oppose. They take $\alpha$ if and only if $q_\Sigma>b(N)$. Washington therefore needs $b(N)\ge q_\Sigma$ and pays $b(N)$, and the least such outlay is $\pos{q_\Sigma}$.
+
+(d) Every blocking set contains each $i$ with $\{i\}\in\cW$, since its complement is not winning, so $\Phi_{\mathrm N}\le\Phi_{\mathrm C}$. If no singleton is winning the sum in (a) is empty. If $\cW$ is every set that contains $g$, the blocking sets are those that contain $g$, the cheapest is $\{g\}$, and $g$ is the only member that can act alone.
+
+(e) If every $q_i\ge0$, any blocking $J$ has $\sum_J\pos{q_i}\le q_\Sigma=\pos{q_\Sigma}$. The single-decider case follows from (d). The statements on Washington's choice and Europe's payoff follow by comparing $v_U$ with $\Phi$; under compensation Europe receives $\pos{q_\Sigma}$ in payments if $\alpha$ is stopped and $q_\Sigma\ge v_U>0$ if it is not.
+
+(f) Let Washington promise $b_i(v)\ge0$ to member $i$ at each vote profile $v$ that stops $\alpha$. The lower bound of (a) stands: a member that can act alone is pivotal at every such profile and must be paid at least $q_i$ there. Under compensation the members take $\alpha$ unless some profile that stops it pays them at least $q_\Sigma$ in total, and they then choose the profile that pays most, so Washington still pays at least $\pos{q_\Sigma}$, and the offers of (c) attain it. For $\Phi_{\mathrm C}$, let $b_i(v)=\pos{q_i}+\varepsilon$ if $i$ opposes and is pivotal at $v$, $b_i(v)=\varepsilon$ if $i$ opposes and is not pivotal, and $b_i(v)=0$ if $i$ supports. Opposing is strictly better when a member is pivotal and when $\alpha$ is stopped whatever it does, and no worse otherwise, so supporting is weakly dominated for every member and all oppose in every equilibrium. At that profile only the members that can act alone are pivotal, and the outlay is $\Phi_{\mathrm N}+n\varepsilon$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:pooling} and \cref{rem:capacity}}{the pooling proposition and the capacity remark}}
+
+\begin{proof}
+We use the identity $\pos{z}-\min\{t,\pos{-z}\}=\pos{z+t}-t$ for $t\ge0$.
+
+(a) By \cref{prop:prices}(d) the gatekeeper is retained at the price $\pos{Q_g}$, and that price changes only with $Q_g$. If Washington withdraws $J$ from a partner, the partner's aligned payoff falls by $u_i(J)+d_i(J)$ and no price changes, so that is its loss. A reversible concession lowers the partner's aligned payoff by $T_i$ and, again, no price changes. If Washington withdraws $J$ from the gatekeeper, its premium rises to $Q_g+d_g(J)$ and the rent it is paid rises by $\pos{Q_g+d_g(J)}-\pos{Q_g}$, so its net loss is $u_g+d_g-\pos{Q_g+d_g}+\pos{Q_g}=u_g+\min\{d_g,\Lambda_g\}$, which is part (a) of the slack principle. Part (b) of that principle gives $\min\{T_g,\Lambda_g\}$. Summing over members gives $B^{\mathrm N}$, and the adaptive bound of the slack principle applies member by member.
+
+(b) By \cref{prop:prices}(c) Europe is retained at the price $\pos{Q}$ for every profile of premia. A withdrawal from any member raises $Q$ by its conditional part and a reversible concession by any member raises $Q$ by its size, so Europe is a single holder with premium $Q$, unconditional part $u$ and conditional part $d$, and the slack principle applies as stated in the paper.
+
+(c) Under full extraction each bound is attained (part (c)(iii) of the slack principle, member by member in the national regime). Europe's joint payoff is $\pos{Q_g}-B^{\mathrm N}=\pos{Q_g+d_g}-d_g-u-d_{-g}=\pos{Q^w_g}-\Delta^A$ in the national regime and $\pos{Q}-B^{\mathrm K}=\pos{Q+d}-\Delta^A=\pos{Q^w}-\Delta^A$ under compensation, by the identity. Since $Q^w=Q^w_g+Q^w_{-g}$ and the positive part is nondecreasing and 1-Lipschitz, $G$ has the sign of $Q^w_{-g}$ unless both $Q^w$ and $Q^w_g$ are nonpositive, and $|G|\le|Q^w_{-g}|$.
+
+\emph{\Cref{rem:capacity}.} Let Washington offer the gatekeeper $P$ for alignment. If $Q_{-g}>0$ the partners gain from exit and will pay up to $\min\{Q_{-g},\bar m_E\}$ for it. The gatekeeper exits if and only if $Q_g+\min\{Q_{-g},\bar m_E\}>P$, so Washington must pay $\pos{Q_g+\min\{Q_{-g},\bar m_E\}}$. If $Q_{-g}<0$ the partners will pay up to $\min\{-Q_{-g},\bar m_E\}$ for alignment, the gatekeeper stays if and only if $P+\min\{-Q_{-g},\bar m_E\}\ge Q_g$, and Washington pays $\pos{Q_g-\min\{-Q_{-g},\bar m_E\}}$. Both cases are $\pos{\tilde Q}$. The loss from a withdrawal is what is withdrawn less the rise in the rent, as in (a).
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{lem:threat}}{the threat-system lemma}}
+
+\begin{proof}
+Washington maximizes $F_q(x)=-\tau(q-x)-h(x)$ on $[0,\bar x]$. $\tau$ is convex and $h$ strictly convex, so $F_q$ is strictly concave. Its slope is $1-h'(x)$ for $x<q$ and $\nu-h'(x)$ for $x>q$. If $q<x_\nu$ the slope is positive below $x_\nu$ and negative above, so $x^*=x_\nu$. If $x_\nu\le q\le x_1$ the slope is nonnegative below $q$ and nonpositive above, so $x^*=q$. If $q>x_1$ then $x^*=x_1$. This is $\max\{x_\nu,\min\{q,x_1\}\}$, and the table follows by substitution. $Q^*(q)=\min\{q-x_\nu,0\}+\pos{q-x_1}$ is nondecreasing, and $x^*(\cdot)$ is nondecreasing and 1-Lipschitz. For each $x$, $\tau(q-x)-\tau(q-b-x)\in[\nu b,b]$. Evaluating $F_{q-b}$ at $x^*(q)$ gives $\Pi^*(q-b)\ge\Pi^*(q)+\nu b$, and evaluating $F_q$ at $x^*(q-b)$ gives $\Pi^*(q)\ge\Pi^*(q-b)-b$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:exchange}}{the exchange proposition}}
+
+\begin{proof}
+Write $F=F_{Q_0}$, so $\Pi^*=F(x^*)$ and $y^*=Q_0-x^*$.
+
+(a) Let $(0,x,y)$ give Europe at least $y^*$, so $y\ge\max\{y^*,Q_0-x\}$. Since $\tau$ is nondecreasing, $u_U\le-\tau(\max\{y^*,Q_0-x\})-h(x)$. If $x\ge x^*$ this is at most $-\tau(y^*)-h(x)\le\Pi^*$. If $x<x^*$ it is $F(x)<\Pi^*$. So Washington never obtains more than $\Pi^*$. If $\nu>0$, $\tau$ is strictly increasing, and $u_U\ge\Pi^*$ then forces $x=x^*$ and $y=y^*$.
+
+(b) After binding $b$ Washington faces the baseline premium $Q_0-b$, and Europe obtains $Q^*(Q_0-b)-s(b)$, which is at most $y^*-s(b)$ by \cref{lem:threat}.
+
+(c) Fix $b$ and let $x_c=\pos{x^*-b-s(b)}$. Europe's payoff is at least $y^*$ if and only if $y\ge y^*+s(b)$, and the no-exit constraint is $y\ge Q_0-b-x$. For $x\ge x_c$ the least feasible $y$ is $y^*+s(b)$, and $-\tau(y^*+s(b))-h(x)$ is largest at $x=x_c$. For $x<x_c$, which requires $x_c>0$, the no-exit constraint gives $u_U\le F_{Q_0-b}(x)$. $F_{Q_0-b}$ is concave with maximizer $x^*(Q_0-b)\ge x^*-b\ge x_c$, so it is nondecreasing on $[0,x_c]$ and $u_U\le F_{Q_0-b}(x_c)=-\tau(y^*+s(b))-h(x_c)$.
+
+(d) By (c) the question is whether $\Psi(b)>\Psi(0)=\Pi^*$ for some $b\in(0,\bar b]$. If $x^*>0$, the right derivative of $\Psi$ at zero is $h'(x^*)[1+s'(0)]-\tau'_+(y^*)s'(0)$, so \cref{eq:xgains} is sufficient. For necessity, optimality of $x^*$ against a small reduction in $x$ gives $h'(x^*)\le\tau'_+(y^*)$ when $x^*>0$. Convexity of $h$, $\tau$ and $s$ gives $h(x^*)-h(x(b))\le h'(x^*)[b+s(b)]$, $\tau(y^*+s(b))-\tau(y^*)\ge\tau'_+(y^*)s(b)$ and $s(b)\ge s'(0)b$. Hence
+\[ \Psi(b)-\Pi^*\le h'(x^*)\,b-\big[\tau'_+(y^*)-h'(x^*)\big]s(b)\le b\,\Big(h'(x^*)\big[1+s'(0)\big]-\tau'_+(y^*)s'(0)\Big), \]
+which is nonpositive if \cref{eq:xgains} fails. If $x^*=0$ then $x(b)=0$ and $\Psi(b)=-\tau(y^*+s(b))\le\Pi^*$. Cases (i) to (iii) substitute the first-order conditions of \cref{lem:threat}: $h'(x_\nu)=\nu$ and $h'(x_1)=1$ at interior points, and $y^*=0$, $x^*=Q_0$ in the zero-premium regime.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:enforce}}{the enforcement proposition}}
+
+\begin{proof}
+(a) Once Europe has bound by $b$ and cannot release, Washington's best response is the threat-system choice at the baseline premium $Q_0-b$, worth $\Pi^*(Q_0-b)$. Departing forfeits a stake of at most $\bar m_U$, so Washington honours the agreement if and only if the gain is at most $\bar m_U$. The bounds are those of \cref{lem:threat}.
+
+(b) A departure to terms $(x',y')$ that leave Europe at least $y^*$ net of $s(b)$ is not answered by release, and by \cref{prop:exchange}(c) the best such departure is worth $\Psi(b)$. Any other departure is answered by release and yields the threat payoff $\Pi^*$. Since $u_U^e\ge\Pi^*$, the binding comparison is with $\Psi(b)$.
+
+(c) Under compensation, stopping a release that Europe would otherwise choose costs Washington Europe's joint gain from release (\cref{prop:prices}(c)), which is $p=y^*-[y'-s(b)]>0$ after a departure to $(x',y')$. Washington's payoff is $-\tau(y')-h(x')-p\le-\tau(y'+p)-h(x')$, because $\tau$ has slope at most one. The terms $(x',y'+p)$ satisfy the no-exit constraint and leave Europe $y^*$, so by \cref{prop:exchange}(c) this is at most $\Psi(b)$. Without coordination, if no member can release alone, \cref{prop:prices}(a) gives a price of zero for stopping the release, and Washington's best departure is that of part (a).
+\end{proof}
+
+\section{Numerical Verification}\label{app:xnumerics}
+
+Three scripts in \texttt{code/checks} check the results against solutions computed by brute force from the primitives. As in the paper, no solver uses the formula it checks, each script runs with \texttt{python3 -I}, and each finishes in under thirty seconds.
+
+\paragraph{Three prices.} \texttt{v3\_three\_prices.py} takes six decision rules on three and four members (one decider, unanimity, simple majority, two keys, either of two members, and a weighted 65 percent rule), integer stakes of both signs, and every profile of offers on a grid of step $0.5$. For each profile it enumerates vote profiles, tests weak dominance and best responses from the payoff function, and records the cheapest offers that stop the action in some equilibrium, in every equilibrium, and for a Europe that maximizes its joint payoff. In all 66 games the three grid minima lie between the formulas of \cref{prop:prices} and the formulas plus one grid step per member. Compensation lowers Washington's price in 4 games and raises it in 31. For part (f) the script applies the pivotal offers of the proof to every game: supporting is weakly dominated for every member, the only equilibrium has all members opposing, and the outlay is $\Phi_{\mathrm N}+n\varepsilon$. The lower bounds in part (f) rest on the proof alone. The Council rows of \cref{tab:xprices} are computed by exact dynamic programming over members and population.
+
+\paragraph{Pooling.} \texttt{v3\_pooled\_slack.py} solves the three-stage game of \cref{rem:capacity} on exact grids for 400 draws of two to four members: Washington names a payment, the partners choose side payments within their capacity, and the gatekeeper decides. The least retaining payment equals $\pos{\tilde Q}$ in every draw (301 comparisons with a binding interior capacity). Losses from withdrawals and from reversible concessions, computed from the change in that payment, equal the expressions of \cref{prop:pooling}(a) and (b) with zero and with unlimited capacity, with no error. The sign conditions of part (c) classify every draw (gain positive in 155, negative in 101, zero in 144).
+
+\paragraph{Exchange and enforcement.} \texttt{v3\_exchange.py} draws 160 problems with $h(x)=cx+ax^p/p$, $s(b)=kb+mb^2/2$, $\nu\in\{0,\tfrac14,\tfrac12,\tfrac34,1\}$ and caps on $x$ and $b$ (77 draws in the slack regime, 10 in the zero-premium regime and 73 in the rent regime). The threat outcome is found by grid search and matches \cref{lem:threat} within two grid steps, with the monotonicity and slope bounds holding in every draw. A search over $(x,y)$ with $b=0$ finds no agreement that improves on the threat outcome in the sense of \cref{prop:exchange}(a); the draws with $\nu=0$ show why the second half of (a) needs $\nu>0$. Unilateral binding never raises Europe's payoff by more than the grid error. For each $b$ on a grid, Washington's best agreement found by search matches $\Psi(b)$ within $3.7\times10^{-4}$. Away from the boundary of \cref{eq:xgains}, gains are found in all 70 draws in which the condition holds and in none of the 61 in which it fails (29 draws near the boundary are skipped). Washington's best departure with a snap-back, searched directly, matches $\max\{\Pi^*,\Psi(b)\}$ within the grid error, and the departure without one is never worth less. The script also reproduces \cref{tab:xexample}.
+
+\end{document}

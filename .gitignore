@@ -7,3 +7,8 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
 __pycache__/
+paper/extension/*.aux
+paper/extension/*.log
+paper/extension/*.out
+paper/extension/*.bbl
+paper/extension/*.blg
